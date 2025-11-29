@@ -1,0 +1,27 @@
+/* EvacGen MVP - Color Palette */
+/* #3D3522 (Dark Khaki) - Primary dark */
+/* #4A442D (Dark Khaki variant) - Secondary dark */
+/* #386150 (Hunter Green) - Accent */
+/* #58B09C (Ocean Mist) - Primary accent */
+/* #CAF7E2 (Frosted Mint) - Light background */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #CAF7E2 0%, #58B09C 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #3D3522;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+

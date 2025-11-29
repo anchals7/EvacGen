@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvacGen - AI-Assisted Evacuation Instructions</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo-link" onclick="resetForm()" style="cursor: pointer;">🌪️ EvacGen</h1>
+            <p class="subtitle">AI-Assisted Evacuation Instruction Generator</p>
+        </header>
+
+        <main>
+            <div class="form-section">
+                <h2>Generate Evacuation Instructions</h2>
+                <form id="evacuationForm">
+                    <div class="form-group">
+                        <label for="hazard">Select Hazard Type:</label>
+                        <select id="hazard" name="hazard" required>
+                            <option value="">-- Select a hazard --</option>
+                            <option value="earthquake">Earthquake</option>
+                            <option value="wildfire">Wildfire</option>
+                            <option value="flood">Flood</option>
+                            <option value="hurricane">Hurricane</option>
+                            <option value="tornado">Tornado</option>
+                            <option value="winter_storm">Winter Storm</option>
+                            <option value="extreme_heat">Extreme Heat</option>
+                            <option value="landslide">Landslide</option>
+                            <option value="tsunami">Tsunami</option>
+                            <option value="pandemic">Pandemic</option>
+                            <option value="power_outage">Power Outage</option>
+                            <option value="chemical_spill">Chemical Spill</option>
+                            <option value="volcano">Volcano</option>
+                            <option value="drought">Drought</option>
+                            <option value="thunderstorm">Thunderstorm</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="severity">Severity Level:</label>
+                        <div class="severity-buttons">
+                            <input type="radio" id="low" name="severity" value="low" checked>
+                            <label for="low" class="severity-btn severity-low">Low</label>
+                            
+                            <input type="radio" id="medium" name="severity" value="medium">
+                            <label for="medium" class="severity-btn severity-medium">Medium</label>
+                            
+                            <input type="radio" id="high" name="severity" value="high">
+                            <label for="high" class="severity-btn severity-high">High</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="useLLM" checked>
+                            <span>Use AI to enhance instructions (Gemini)</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Generate Instructions
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Your Evacuation Instructions</h2>
+                <div class="info-bar">
+                    <span class="info-item">
+                        <strong>Hazard:</strong> <span id="resultHazard"></span>
+                    </span>
+                    <span class="info-item">
+                        <strong>Severity:</strong> <span id="resultSeverity"></span>
+                    </span>
+                </div>
+                <div class="instructions-box" id="instructionsBox">
+                    <!-- Instructions will be inserted here -->
+                </div>
+                <button class="back-btn" onclick="resetForm()">Generate New Instructions</button>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating your evacuation instructions...</p>
+            </div>
+
+            <div class="error" id="error" style="display: none;">
+                <p id="errorMessage"></p>
+                <button class="back-btn" onclick="resetForm()">Try Again</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by FEMA Ready.gov and American Red Cross guidelines</p>
+            <p class="footer-note">EvacGen MVP - AI-Assisted Emergency Preparedness</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
