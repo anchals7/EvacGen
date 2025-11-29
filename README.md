@@ -1,379 +1,280 @@
-# 🌪️ EvacGen MVP - AI-Assisted Evacuation Instruction Generator
+# 🌪️ EvacGen - AI-Assisted Evacuation Instruction Generator
 
-A simple, actionable evacuation guidance system that combines universal preparedness rules with hazard-specific instructions, enhanced by AI for clarity and coherence.
+> **Empowering communities with intelligent, personalized emergency preparedness through the fusion of authoritative safety guidelines, machine learning, and natural language processing.**
 
-## 🎯 Features
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.104-green.svg)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18-blue.svg)](https://reactjs.org/)
+[![ML](https://img.shields.io/badge/ML-scikit--learn-orange.svg)](https://scikit-learn.org/)
 
-- **Universal + Hazard-Specific Rules**: Based on FEMA Ready.gov and American Red Cross guidelines
-- **AI-Enhanced Instructions**: Uses Google Gemini to rewrite and polish evacuation steps
-- **ML-Powered Predictions**: Risk score prediction and action prioritization using RandomForest
-- **User Clustering**: KMeans-based user clustering for personalized recommendations
-- **15+ Hazard Types**: Supports earthquakes, wildfires, floods, hurricanes, tornadoes, and more
-- **Severity Levels**: Low, Medium, and High severity options
-- **Modern React Frontend**: Beautiful, responsive interface with custom color palette
+---
+
+## 🎯 Project Overview
+
+**EvacGen** is an intelligent evacuation instruction system that combines **FEMA and Red Cross safety guidelines** with **machine learning** and **AI-powered natural language processing** to deliver personalized, actionable evacuation guidance. Whether facing an earthquake, wildfire, flood, or any of 15+ hazard types, EvacGen generates clear, prioritized instructions tailored to your specific situation and risk profile.
+
+### Why This Matters
+
+Natural disasters and emergencies don't wait. When seconds count, people need clear, actionable guidance they can trust. EvacGen bridges the gap between comprehensive safety knowledge and individual user needs by:
+
+- **Personalizing** evacuation instructions based on user context (living situation, preparedness level, mobility)
+- **Prioritizing** actions using ML risk assessment
+- **Clarifying** complex safety guidelines through AI-powered natural language processing
+- **Scaling** from individual use to community-wide emergency preparedness
+
+---
+
+## 🎬 Demo
+
+**📹 Video Demo:** https://youtu.be/8iMvJAK2qrY
+
+*Watch EvacGen in action: See how ML-powered risk prediction and personalized clustering transform standard evacuation guidelines into actionable, user-specific instructions.*
+
+---
+
+## ✨ Key Features
+
+### 🧠 Intelligent Instruction Generation
+- **Rule-Based Foundation**: 5 universal preparedness rules + 15+ hazard-specific guidelines sourced from FEMA Ready.gov and American Red Cross
+- **AI Enhancement**: Google Gemini LLM rewrites and polishes instructions for clarity and coherence
+- **Automatic Fallback**: Gracefully handles API failures with formatted rule-based output
+
+### 🤖 Machine Learning Integration
+- **Risk Prediction**: RandomForest model predicts evacuation risk scores (0-1) based on hazard type, severity, and user context
+- **User Clustering**: KMeans clustering identifies user preparedness profiles (Low/Moderate/High) for personalized recommendations
+- **Action Prioritization**: ML model ranks evacuation actions by priority, ensuring critical steps are emphasized first
+
+### 🎨 Modern, Responsive Interface
+- **React Frontend**: Beautiful, interactive UI with real-time ML visualizations
+- **Simple HTML Alternative**: Lightweight fallback interface (no npm required)
+- **Custom Design**: Thoughtfully crafted color palette and UX optimized for emergency situations
+
+### 🔌 Flexible Architecture
 - **RESTful API**: FastAPI backend for easy integration
+- **CLI Tool**: Command-line interface for quick testing and automation
+- **Dual Frontend Support**: React (advanced features) or simple HTML (quick deployment)
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend & AI
+- **FastAPI** - Modern, high-performance web framework
+- **Google Gemini AI** - Free-tier LLM for instruction enhancement
+- **scikit-learn** - KMeans clustering & RandomForest regression
+- **pandas & numpy** - Data processing and ML pipeline
+
+### Frontend
+- **React 18** - Component-based UI with hooks
+- **Vite** - Lightning-fast build tool and dev server
+- **Modern CSS** - Responsive design with custom color palette
+
+### ML Pipeline
+- **KMeans Clustering** - 3-cluster user segmentation (preparedness profiles)
+- **RandomForest Regressor** - Multi-output action priority prediction
+- **Synthetic Data Generation** - Beta distribution-based training data
+
+---
 
 ## 🚀 Quick Start
 
-> **📖 For detailed setup instructions, see [SETUP_GUIDE.md](SETUP_GUIDE.md)**  
-> **⚡ For a quick 5-minute setup, see [QUICK_START.md](QUICK_START.md)**  
-> **🧪 To verify your setup, run: `python test_setup.py`**
-
 ### Prerequisites
+- Python 3.8+
+- Node.js 16+ (for React frontend)
+- Google Gemini API key ([free tier available](https://makersuite.google.com/app/apikey))
 
-- Python 3.8 or higher
-- Node.js 16+ and npm (for React frontend)
-- Google Gemini API key (free tier available at [Google AI Studio](https://makersuite.google.com/app/apikey))
-
-### Quick Installation
-
-1. **Clone or download this repository**
-
-2. **Install Python dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Set up ML models** (required for ML features):
-   ```bash
-   # Generate synthetic training data
-   python ml_data_generator.py
-   
-   # Train ML models
-   python ml_models.py
-   ```
-   
-   This will create:
-   - `ml_data/` directory with training data
-   - `ml_models/` directory with trained models (KMeans + RandomForest)
-   
-   **Note**: ML features are optional. The system works without them using rule-based approach only.
-
-4. **Set up your Gemini API key**:
-   
-   **Windows (PowerShell)**:
-   ```powershell
-   $env:GEMINI_API_KEY="your-api-key-here"
-   ```
-   
-   **Windows (Command Prompt)**:
-   ```cmd
-   set GEMINI_API_KEY=your-api-key-here
-   ```
-   
-   **Linux/Mac**:
-   ```bash
-   export GEMINI_API_KEY="your-api-key-here"
-   ```
-   
-   Or create a `.env` file (optional):
-   ```
-   GEMINI_API_KEY=your-api-key-here
-   ```
-
-5. **Install React frontend dependencies** (optional - for React UI):
-   ```bash
-   npm install
-   ```
-
-6. **Run the application**:
-   
-   **Option A: React Frontend (Recommended)**
-   ```bash
-   # Terminal 1: Start FastAPI backend
-   python main.py
-   
-   # Terminal 2: Start React frontend (Vite)
-   npm run dev
-   ```
-   Then open `http://localhost:3000`
-   
-   **Option B: Simple HTML Frontend**
-   ```bash
-   python main.py
-   ```
-   Then open `http://localhost:8000`
-
-## 📖 Usage
-
-### Web Interface
-
-1. Select a hazard type from the dropdown
-2. Choose a severity level (Low, Medium, High)
-3. Optionally toggle AI enhancement (enabled by default)
-4. Click "Generate Instructions"
-5. Review your personalized evacuation instructions
-
-### Command Line Interface
-
-Generate instructions from the terminal:
+### Installation
 
 ```bash
-# Basic usage
-python cli.py earthquake --severity high
+# 1. Install Python dependencies
+pip install -r requirements.txt
 
-# Without AI rewriting
-python cli.py wildfire --severity medium --no-llm
+# 2. Set up ML models (optional but recommended)
+python setup_ml.py
 
-# List all available hazards
-python cli.py --list-hazards
+# 3. Configure API key
+# Create .env file with: GEMINI_API_KEY=your-key
+
+# 4. Install React dependencies (for advanced UI)
+npm install
 ```
 
-### API Endpoints
+### Running the Application
 
-#### Generate Instructions (Rule-Based)
-```
-GET /api/evacuate?hazard=earthquake&severity=high&use_llm=true
-```
-
-**Parameters**:
-- `hazard` (required): Type of hazard (e.g., "earthquake", "wildfire")
-- `severity` (optional): Severity level - "low", "medium", or "high" (default: "medium")
-- `use_llm` (optional): Whether to use AI rewriting - true/false (default: true)
-
-**Response**:
-```json
-{
-  "hazard": "earthquake",
-  "severity": "high",
-  "instructions": "1. Monitor official alerts...",
-  "raw_steps_count": 9
-}
+**Simple HTML Frontend (Easiest):**
+```bash
+python main.py
+# Open http://localhost:8000
 ```
 
-#### Generate Instructions with ML (Recommended)
-```
-POST /api/evacuate_ml
-Content-Type: application/json
+**React Frontend (ML Features):**
+```bash
+# Terminal 1
+python main.py
 
-{
-  "hazard": "earthquake",
-  "severity": "high",
-  "user_context": "house",
-  "user_features": {
-    "preparedness_score": 0.7,
-    "risk_tolerance": 0.3,
-    "mobility_score": 0.8
-  }
-}
+# Terminal 2
+npm run dev
+# Open http://localhost:3000
 ```
 
-**Response**:
-```json
-{
-  "hazard": "earthquake",
-  "severity": "high",
-  "risk_score": 0.72,
-  "cluster": {
-    "cluster_id": 2,
-    "cluster_label": "Cluster 3",
-    "description": "High Preparedness - Low Risk Tolerance"
-  },
-  "ml_actions": [
-    {
-      "action_id": "a1",
-      "action_name": "Monitor alerts and stay informed",
-      "priority_score": 0.25,
-      "rank": 1
-    },
-    ...
-  ],
-  "instructions": "1. Monitor official alerts..."
-}
-```
+> 📖 **For detailed setup instructions, see [DEVELOPER.md](DEVELOPER.md)**
 
-#### Predict User Cluster
-```
-POST /api/predict_cluster
-Content-Type: application/json
+---
 
-{
-  "preparedness_score": 0.7,
-  "risk_tolerance": 0.3,
-  "mobility_score": 0.8
-}
-```
+## 🎯 How It Works
 
-#### Predict Action Priorities
-```
-POST /api/predict_actions
-Content-Type: application/json
+### 1. Rule Engine
+Generates structured evacuation steps using:
+- **5 Universal Rules**: Applied to all hazards (monitoring, preparation, emergency kits, safety plans, protective actions)
+- **Hazard-Specific Rules**: Tailored guidelines for each of 15+ hazard types
+- **Severity Modifiers**: Contextual adjustments based on threat level
 
-{
-  "hazard": "earthquake",
-  "severity": "high",
-  "user_context": "house"
-}
-```
+### 2. Machine Learning Layer
+- **User Clustering**: Analyzes preparedness score, risk tolerance, and mobility to assign user to one of 3 clusters
+- **Risk Prediction**: Calculates evacuation risk score (0-1) using hazard, severity, and context features
+- **Action Prioritization**: Ranks 5 core evacuation actions by predicted importance
 
-#### Get Available Hazards
-```
-GET /api/hazards
-```
+### 3. AI Enhancement
+- **LLM Rewriting**: Google Gemini processes structured steps into clear, cohesive instructions
+- **Automatic Fallback**: Tries multiple Gemini models until one works (free-tier compatible)
+- **Natural Language**: Transforms technical guidelines into user-friendly, actionable steps
 
-**Response**:
-```json
-{
-  "hazards": ["earthquake", "wildfire", "flood", ...],
-  "count": 15
-}
-```
+### 4. User Interface
+- **Interactive Forms**: Hazard selection, severity levels, personal profile inputs
+- **Visual Feedback**: Cluster badges, risk score circles, prioritized action lists
+- **Responsive Design**: Works on desktop, tablet, and mobile devices
 
-#### Health Check
-```
-GET /api/health
-```
+---
 
-## 🏗️ Architecture
+## 📊 ML Model Details
 
-### Rule-Based Flow (Original)
-```
-User Input (hazard + severity)
-        ↓
-   Rule Engine
-(Universal + Hazard-Specific Rules)
-        ↓
-   LLM Rewriter (Gemini)
-        ↓
-Final Evacuation Instructions
-```
+### Current Implementation (MVP)
+- **Training Data**: Synthetic data generated using beta distributions and domain knowledge
+- **User Clustering**: KMeans with 3 clusters (n_clusters=3)
+- **Action Prioritization**: RandomForest with 100 estimators
+- **Features**: Hazard type, severity level, user context (apartment/house/mobile_home), user profile scores
 
-### ML-Enhanced Flow (New)
-```
-User Input (hazard + severity + user context + features)
-        ↓
-   ┌─────────────────┬──────────────────┐
-   │                  │                   │
-Rule Engine      ML Models
-   │                  │                   │
-   │            KMeans Clustering         │
-   │            RandomForest Priority      │
-   │                  │                   │
-   └──────────────────┼───────────────────┘
-                      ↓
-            Combined Predictions
-        (Risk Score + Ranked Actions)
-                      ↓
-            LLM Rewriter (Gemini)
-                      ↓
-        Final Instructions with ML Insights
-```
+### Future Enhancements
+- **Real User Data**: Train on anonymized emergency response data
+- **Deep Learning**: Explore neural networks for more complex pattern recognition
+- **Temporal Features**: Incorporate time-based factors (season, weather patterns)
+- **Geographic Context**: Location-specific risk factors and evacuation routes
+- **Ensemble Methods**: Combine multiple ML models for improved accuracy
 
-## 📁 Project Structure
+---
 
-```
-EvacGen/
-├── main.py                  # FastAPI backend
-├── rules.py                 # Rule engine (universal + hazard-specific)
-├── llm_rewriter.py          # Gemini API integration
-├── ml_data_generator.py     # Generate synthetic training data
-├── ml_models.py             # ML models (KMeans + RandomForest)
-├── cli.py                   # Command-line interface
-│
-├── ml_data/                 # Generated training data (gitignored)
-│   ├── users.csv
-│   └── hazard_actions.csv
-│
-├── ml_models/               # Trained models (gitignored)
-│   ├── user_cluster_model.pkl
-│   └── action_priority_model.pkl
-│
-├── src/                     # React frontend
-│   ├── App.js
-│   ├── App.css
-│   ├── index.js
-│   ├── index.css
-│   └── components/
-│       ├── UserInputForm.js
-│       ├── ClusterDisplay.js
-│       ├── RiskScore.js
-│       ├── RankedActions.js
-│       └── InstructionsDisplay.js
-│
-├── public/                  # React public files
-│   └── index.html
-│
-├── index.html              # Simple HTML frontend (fallback)
-├── styles.css              # Simple frontend styling
-├── script.js               # Simple frontend JavaScript
-│
-├── package.json            # React dependencies
-├── requirements.txt        # Python dependencies
-└── README.md              # This file
-```
+## 🎓 Project Goals & Vision
 
-## 🎨 Color Palette
+### Current MVP Status
+This is a **Minimum Viable Product** demonstrating:
+- ✅ Integration of authoritative safety guidelines (FEMA/Red Cross)
+- ✅ ML-powered personalization and risk assessment
+- ✅ AI-enhanced instruction clarity
+- ✅ Modern, scalable architecture
+- ✅ Production-ready API design
 
-- **#3D3522** - Dark Khaki (Primary dark)
-- **#4A444D** - Dark Khaki variant (Secondary dark)
-- **#386150** - Hunter Green (Accent)
-- **#58B09C** - Ocean Mist (Primary accent)
-- **#CAF7E2** - Frosted Mint (Light background)
+### Long-Term Vision
+- **Real-World Data Integration**: Train models on actual emergency response outcomes
+- **Community Features**: Share preparedness plans, neighborhood coordination
+- **Multi-Language Support**: Serve diverse communities with translated instructions
+- **Mobile App**: Native iOS/Android applications for on-the-go access
+- **IoT Integration**: Connect with smart home devices for automated preparedness
+- **Government Partnerships**: Integrate with official emergency alert systems
+- **Accessibility**: Voice commands, screen reader optimization, simplified interfaces
 
-## 🔧 Supported Hazards
+---
 
-- Earthquake
-- Wildfire
-- Flood
-- Hurricane
-- Tornado
-- Winter Storm
-- Extreme Heat
-- Landslide
-- Tsunami
-- Pandemic
-- Power Outage
-- Chemical Spill
-- Volcano
-- Drought
-- Thunderstorm
+## 🔬 Technical Highlights
 
-## 🛠️ Tech Stack
+### Why This Stack?
+- **FastAPI**: Async support, automatic API documentation, type safety
+- **React + Vite**: Modern development experience, fast hot reload, optimized builds
+- **scikit-learn**: Proven ML algorithms, easy to extend and productionize
+- **Gemini API**: Free tier access, excellent instruction-following capabilities
 
-- **Backend**: Python 3.8+, FastAPI
-- **AI/LLM**: Google Gemini (free tier)
-- **ML/AI**: scikit-learn (KMeans, RandomForest), pandas, numpy
-- **Frontend**: React 18, HTML5, CSS3
-- **Server**: Uvicorn (ASGI server)
+### Architecture Decisions
+- **Dual Frontend Approach**: React for advanced features, simple HTML for quick deployment
+- **Graceful Degradation**: System works even if ML models or LLM API are unavailable
+- **Modular Design**: Rule engine, ML models, and LLM rewriter are independently testable
+- **API-First**: Backend can serve web, mobile, or third-party integrations
 
-## 📝 Notes
+---
 
-- **ML Models**: The system uses synthetic data for training. In production, you'd train on real user data.
-- **Fallback Support**: The system gracefully falls back to rule-based approach if ML models aren't available
-- **Gemini API**: Uses fallback formatter if the Gemini API is unavailable or fails
-- **Rules Source**: All rules are based on FEMA Ready.gov and American Red Cross guidelines
-- **User Clustering**: 3 clusters (Low Preparedness, Moderate, High Preparedness)
-- **Action Prioritization**: 5 core actions ranked by ML model based on hazard, severity, and context
+## 📈 Impact & Use Cases
 
-## 🐛 Troubleshooting
+### Individual Users
+- Personal emergency preparedness planning
+- Real-time evacuation guidance during emergencies
+- Understanding personal risk profile and preparedness level
 
-### API Key Issues
-- Ensure `GEMINI_API_KEY` environment variable is set
-- Verify your API key is valid at [Google AI Studio](https://makersuite.google.com/app/apikey)
+### Communities
+- Neighborhood emergency coordination
+- Community center preparedness workshops
+- School emergency planning
 
-### Port Already in Use
-- Change the port in `main.py` or use: `uvicorn main:app --port 8001`
-- For React, change port in `package.json` or use: `PORT=3001 npm start`
+### Organizations
+- Corporate emergency response planning
+- Healthcare facility evacuation procedures
+- Government emergency management tools
 
-### ML Models Not Loading
-- Ensure you've run `python ml_data_generator.py` and `python ml_models.py`
-- Check that `ml_models/` directory contains `.pkl` files
-- The system will work without ML models using rule-based approach only
+---
 
-### CORS Issues
-- The API allows all origins by default for development. In production, update CORS settings in `main.py`
+## 🔒 Security & Privacy
+
+- **API Keys**: Stored in `.env` file (never committed to git)
+- **No User Data Storage**: All processing is stateless
+- **Open Source**: Transparent, auditable codebase
+- **FEMA/Red Cross Guidelines**: All rules sourced from official, trusted sources
+
+---
+
+## 📚 Documentation
+
+- **[DEVELOPER.md](DEVELOPER.md)** - Technical documentation, API reference, setup guide
+- **[SETUP_GUIDE.md](SETUP_GUIDE.md)** - Detailed installation and configuration
+- **[TESTING_GUIDE.md](TESTING_GUIDE.md)** - How to test all features
+- **[REACT_SETUP.md](REACT_SETUP.md)** - React frontend setup and troubleshooting
+
+---
+
+## 🤝 Contributing
+
+This is currently a personal project, but contributions and feedback are welcome! Areas for improvement:
+- Additional hazard types
+- Enhanced ML models
+- UI/UX improvements
+- Documentation
+- Testing
+
+---
 
 ## 📄 License
 
 This project is provided as-is for educational and demonstration purposes.
 
-## 🙏 Credits
+---
 
-- Rules sourced from [FEMA Ready.gov](https://www.ready.gov)
-- Rules sourced from [American Red Cross](https://www.redcross.org)
-- Powered by Google Gemini AI
+## 🙏 Acknowledgments
+
+- **FEMA Ready.gov** - Source of universal preparedness guidelines
+- **American Red Cross** - Source of hazard-specific safety rules
+- **Google Gemini** - Free-tier AI API for instruction enhancement
+- **Open Source Community** - FastAPI, React, scikit-learn, and all supporting libraries
 
 ---
 
-**EvacGen MVP** - Helping people prepare for emergencies, one instruction at a time. 🌪️
+## 📞 Contact & Links
 
+- **GitHub Repository**: [Your GitHub URL]
+- **Demo Video**: [Add your demo link here]
+- **Portfolio**: [Your portfolio link]
+
+---
+
+<div align="center">
+
+**Built with ❤️ to help communities prepare for emergencies**
+
+*EvacGen - Because when disaster strikes, clarity saves lives.*
+
+</div>

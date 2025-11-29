@@ -111,10 +111,6 @@ Open `.env` in a text editor and add:
 GEMINI_API_KEY=your-actual-api-key-here
 ```
 
-**Example:**
-```env
-GEMINI_API_KEY=AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz1234567
-```
 
 ### 3.3 Alternative: Set Environment Variable Directly
 
